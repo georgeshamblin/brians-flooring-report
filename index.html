@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Brian's Flooring and Design · AI Visibility Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --brand:#6C3AED;--brand-dark:#5B21B6;--brand-soft:#EDE9FE;
+  --ink:#0f172a;--muted:#475569;--soft:#94a3b8;
+  --line:#e2e8f0;--wash:#f8fafc;--paper:#fff;
+  --green:#10b981;--green-soft:#d1fae5;
+  --amber:#f59e0b;--amber-soft:#fef3c7;
+  --red:#ef4444;--red-soft:#fee2e2;
+  --radius:14px;--pill:999px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg:0 10px 25px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--wash);line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.02em}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
+h2{font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{color:var(--muted);margin:0 0 .8em}
+a{color:var(--brand);text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.header{background:linear-gradient(135deg,#1e1b4b,#4c1d95,#6d28d9);color:#fff;padding:48px 0 40px;position:relative;overflow:hidden}
+.header::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(139,92,246,.3),transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(236,72,153,.15),transparent 60%);pointer-events:none}
+.header-inner{position:relative;z-index:1}
+.header .eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:12px}
+.header h1{color:#fff;margin-bottom:8px}
+.header .sub{color:rgba(255,255,255,.75);font-size:1rem;max-width:720px}
+.score-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-28px;position:relative;z-index:10}
+.score-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-lg);text-align:center}
+.score-card .location{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+.score-card .score{font-size:3rem;font-weight:900;color:var(--ink);line-height:1}
+.score-card .score span{font-size:1.2rem;color:var(--soft);font-weight:600}
+.score-card .badge{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:var(--pill);text-transform:uppercase;letter-spacing:.04em}
+.badge-emerging{background:var(--red-soft);color:#dc2626}
+.badge-moderate{background:var(--amber-soft);color:#b45309}
+.score-card .detail{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+section{padding:48px 0}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);padding:10px 14px;border-bottom:2px solid var(--brand-soft);background:var(--wash)}
+td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--ink)}
+tr:last-child td{border-bottom:none}
+.td-score{font-weight:700;font-variant-numeric:tabular-nums}
+.high{color:var(--green)}.mid{color:var(--amber)}.low{color:var(--red)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.cat-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.cat-card h4{font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}
+.cat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.cat-row:last-child{border-bottom:none}
+.cat-row .cat-name{font-size:12px;font-weight:600;color:var(--ink)}
+.cat-row .cat-pct{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.comp-table-wrap{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-top:16px}
+.platform-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.plat-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.plat-card h4{font-size:.95rem;margin-bottom:14px;color:var(--ink)}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.rec-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border-left:4px solid var(--brand)}
+.rec-card.high-impact{border-left-color:var(--red)}
+.rec-card.medium-impact{border-left-color:var(--amber)}
+.rec-card.low-impact{border-left-color:var(--green)}
+.rec-card .rec-tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.rec-card .rec-tag.tag-high{color:var(--red)}.rec-card .rec-tag.tag-med{color:var(--amber)}.rec-card .rec-tag.tag-low{color:var(--green)}
+.rec-card h3{font-size:1rem;margin-bottom:6px}
+.rec-card p{font-size:13px;margin:0}
+.cite-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.cite-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.cite-card .cite-rank{font-size:11px;font-weight:800;color:var(--brand);margin-bottom:4px}
+.cite-card .cite-domain{font-size:14px;font-weight:700;color:var(--ink)}
+.cite-card .cite-count{font-size:12px;color:var(--muted)}
+.link-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.link-card{display:block;background:var(--brand);color:#fff;text-align:center;padding:14px 16px;border-radius:var(--radius);font-size:13px;font-weight:700;transition:background .15s}
+.link-card:hover{background:var(--brand-dark);text-decoration:none}
+.footer{text-align:center;padding:32px 24px;color:var(--soft);font-size:12px;border-top:1px solid var(--line);margin-top:24px}
+@media(max-width:900px){.score-strip,.cat-grid,.platform-grid,.link-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.score-strip,.cat-grid,.platform-grid,.cite-grid,.link-strip,.rec-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="wrap header-inner">
+    <div class="eyebrow">AI Visibility Report · June 2026</div>
+    <h1>Brian's Flooring and Design</h1>
+    <p class="sub">We sent 800 prompts across 4 AI platforms in four Birmingham-area markets to see how often Brian's Flooring and Design gets recommended when customers ask relevant questions. The AI Visibility Score represents the percentage of time AI engines mention your brand. Here is what we found.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="score-strip">
+    <div class="score-card">
+      <div class="location">McCalla</div>
+      <div class="score">34<span>%</span></div>
+      <div class="badge badge-moderate">Moderate</div>
+      <div class="detail">This is the % of time your company showed up in AI results</div>
+    </div>
+    <div class="score-card">
+      <div class="location">Valleydale</div>
+      <div class="score">28<span>%</span></div>
+      <div class="badge badge-emerging">Emerging</div>
+      <div class="detail">This is the % of time your company showed up in AI results</div>
+    </div>
+    <div class="score-card">
+      <div class="location">Trussville</div>
+      <div class="score">25<span>%</span></div>
+      <div class="badge badge-emerging">Emerging</div>
+      <div class="detail">This is the % of time your company showed up in AI results</div>
+    </div>
+    <div class="score-card">
+      <div class="location">Birmingham</div>
+      <div class="score">22<span>%</span></div>
+      <div class="badge badge-emerging">Emerging</div>
+      <div class="detail">This is the % of time your company showed up in AI results</div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY BREAKDOWN -->
+<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-label">Category Performance</div>
+    <h2>Visibility by product and service category</h2>
+    <p>How Brian's Flooring performs across its five main service categories in each market. The core flooring business is the strongest, while adjacent services like countertops and bathroom remodeling have lower visibility.</p>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <h4>McCalla</h4>
+        <div class="cat-row"><span class="cat-name">Flooring Suppliers</span><span class="cat-pct high">60%</span></div>
+        <div class="cat-row"><span class="cat-name">Hardwood Installers</span><span class="cat-pct mid">53%</span></div>
+        <div class="cat-row"><span class="cat-name">Countertop Suppliers</span><span class="cat-pct low">25%</span></div>
+        <div class="cat-row"><span class="cat-name">Home Remodeling</span><span class="cat-pct low">23%</span></div>
+        <div class="cat-row"><span class="cat-name">Bathroom Remodel</span><span class="cat-pct low">10%</span></div>
+      </div>
+      <div class="cat-card">
+        <h4>Valleydale</h4>
+        <div class="cat-row"><span class="cat-name">Flooring Suppliers</span><span class="cat-pct high">63%</span></div>
+        <div class="cat-row"><span class="cat-name">Hardwood Installers</span><span class="cat-pct mid">40%</span></div>
+        <div class="cat-row"><span class="cat-name">Home Remodeling</span><span class="cat-pct low">18%</span></div>
+        <div class="cat-row"><span class="cat-name">Bathroom Remodel</span><span class="cat-pct low">13%</span></div>
+        <div class="cat-row"><span class="cat-name">Countertop Suppliers</span><span class="cat-pct low">10%</span></div>
+      </div>
+      <div class="cat-card">
+        <h4>Trussville</h4>
+        <div class="cat-row"><span class="cat-name">Flooring Suppliers</span><span class="cat-pct mid">50%</span></div>
+        <div class="cat-row"><span class="cat-name">Hardwood Installers</span><span class="cat-pct mid">33%</span></div>
+        <div class="cat-row"><span class="cat-name">Bathroom Remodel</span><span class="cat-pct low">20%</span></div>
+        <div class="cat-row"><span class="cat-name">Home Remodeling</span><span class="cat-pct low">18%</span></div>
+        <div class="cat-row"><span class="cat-name">Countertop Suppliers</span><span class="cat-pct low">5%</span></div>
+      </div>
+      <div class="cat-card">
+        <h4>Birmingham</h4>
+        <div class="cat-row"><span class="cat-name">Flooring Suppliers</span><span class="cat-pct mid">50%</span></div>
+        <div class="cat-row"><span class="cat-name">Hardwood Installers</span><span class="cat-pct low">20%</span></div>
+        <div class="cat-row"><span class="cat-name">Home Remodeling</span><span class="cat-pct low">20%</span></div>
+        <div class="cat-row"><span class="cat-name">Countertop Suppliers</span><span class="cat-pct low">10%</span></div>
+        <div class="cat-row"><span class="cat-name">Bathroom Remodel</span><span class="cat-pct low">8%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CROSS-MARKET TABLE -->
+<section>
+  <div class="wrap">
+    <div class="section-label">Cross-Market Comparison</div>
+    <h2>Side-by-side platform performance</h2>
+    <p>How Brian's Flooring performs on each AI platform across all four markets.</p>
+    <div class="comp-table-wrap">
+      <table>
+        <thead>
+          <tr><th>Platform</th><th>McCalla</th><th>Valleydale</th><th>Trussville</th><th>Birmingham</th><th>Average</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ChatGPT</td><td class="td-score high">62%</td><td class="td-score mid">50%</td><td class="td-score mid">38%</td><td class="td-score mid">30%</td><td class="td-score mid">45%</td></tr>
+          <tr><td>Perplexity</td><td class="td-score mid">58%</td><td class="td-score mid">40%</td><td class="td-score mid">50%</td><td class="td-score mid">46%</td><td class="td-score mid">49%</td></tr>
+          <tr><td>AI Overviews (Google)</td><td class="td-score low">16%</td><td class="td-score low">24%</td><td class="td-score low">12%</td><td class="td-score low">10%</td><td class="td-score low">16%</td></tr>
+          <tr><td>Claude</td><td class="td-score low">0%</td><td class="td-score low">0%</td><td class="td-score low">0%</td><td class="td-score low">0%</td><td class="td-score low">0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITORS -->
+<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-label">Competitive Landscape</div>
+    <h2>Top competitors by market</h2>
+    <p>The brands and businesses AI platforms mention most frequently alongside Brian's Flooring when answering customer questions.</p>
+    <div class="platform-grid">
+      <div class="plat-card">
+        <h4>McCalla</h4>
+        <table>
+          <thead><tr><th>#</th><th>Competitor</th><th>Mentions</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Farley Marble & Granite</td><td class="td-score">24</td></tr>
+            <tr><td>2</td><td>Shunnarah Flooring</td><td class="td-score">18</td></tr>
+            <tr><td>3</td><td>50Floor</td><td class="td-score">17</td></tr>
+            <tr><td>4</td><td>Encore Stone Studio</td><td class="td-score">12</td></tr>
+            <tr><td>5</td><td>Rodgers Flooring</td><td class="td-score">12</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="plat-card">
+        <h4>Valleydale</h4>
+        <table>
+          <thead><tr><th>#</th><th>Competitor</th><th>Mentions</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Floor & Decor</td><td class="td-score">21</td></tr>
+            <tr><td>2</td><td>Rodgers Flooring</td><td class="td-score">20</td></tr>
+            <tr><td>3</td><td>Shunnarah Flooring</td><td class="td-score">19</td></tr>
+            <tr><td>4</td><td>Encore Stone Studio</td><td class="td-score">18</td></tr>
+            <tr><td>5</td><td>Tile Works</td><td class="td-score">18</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="plat-card">
+        <h4>Trussville</h4>
+        <table>
+          <thead><tr><th>#</th><th>Competitor</th><th>Mentions</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Tile Works</td><td class="td-score">39</td></tr>
+            <tr><td>2</td><td>Don's Carpet One</td><td class="td-score">28</td></tr>
+            <tr><td>3</td><td>GMQ Tops</td><td class="td-score">20</td></tr>
+            <tr><td>4</td><td>Floor & Decor</td><td class="td-score">19</td></tr>
+            <tr><td>5</td><td>Marble & Granite Imports</td><td class="td-score">17</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="plat-card">
+        <h4>Birmingham</h4>
+        <table>
+          <thead><tr><th>#</th><th>Competitor</th><th>Mentions</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Home Depot</td><td class="td-score">26</td></tr>
+            <tr><td>2</td><td>Tile Works</td><td class="td-score">23</td></tr>
+            <tr><td>3</td><td>Rodgers Flooring</td><td class="td-score">23</td></tr>
+            <tr><td>4</td><td>Lowe's</td><td class="td-score">23</td></tr>
+            <tr><td>5</td><td>Floor & Decor</td><td class="td-score">19</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CITATIONS -->
+<section>
+  <div class="wrap">
+    <div class="section-label">Citations and Sources</div>
+    <h2>Where AI engines pull information from</h2>
+    <p>The domains AI platforms reference most frequently when answering questions about flooring, remodeling, and countertops in the Birmingham area. These sources influence whether Brian's Flooring gets recommended.</p>
+    <div class="cite-grid">
+      <div class="cite-card"><div class="cite-rank">#1</div><div class="cite-domain">google.com</div><div class="cite-count">Maps, reviews, and business listings</div></div>
+      <div class="cite-card"><div class="cite-rank">#2</div><div class="cite-domain">houzz.com</div><div class="cite-count">Project photos, reviews, and pro listings</div></div>
+      <div class="cite-card" style="border:1px solid var(--brand);background:var(--brand-soft)"><div class="cite-rank">#3 · YOUR SITE</div><div class="cite-domain">shopbriansflooring.com</div><div class="cite-count">Cited across all four markets</div></div>
+      <div class="cite-card"><div class="cite-rank">#4</div><div class="cite-domain">facebook.com</div><div class="cite-count">Business page and reviews</div></div>
+      <div class="cite-card"><div class="cite-rank">#5</div><div class="cite-domain">yelp.com</div><div class="cite-count">Reviews and business listings</div></div>
+      <div class="cite-card"><div class="cite-rank">#6</div><div class="cite-domain">reddit.com</div><div class="cite-count">r/Birmingham discussions and recommendations</div></div>
+      <div class="cite-card"><div class="cite-rank">#7</div><div class="cite-domain">birminghamtilework.com</div><div class="cite-count">Competitor: Tile Works</div></div>
+      <div class="cite-card"><div class="cite-rank">#8</div><div class="cite-domain">youtube.com</div><div class="cite-count">Video content and reviews</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT THIS MEANS -->
+<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-label">What This Means</div>
+    <h2>Why the scores are where they are, and how to improve them</h2>
+    <p>Brian's Flooring has a solid foundation in its core flooring business, but AI engines are not yet connecting the brand with countertops, bathroom remodeling, or general home renovation. Here is what is driving the current scores and what would move them.</p>
+
+    <div class="rec-grid">
+      <div class="rec-card high-impact">
+        <div class="rec-tag tag-high">Biggest Gap</div>
+        <h3>Claude returns zero results across all four markets</h3>
+        <p>Claude is one of the fastest-growing AI assistants, and Brian's Flooring does not appear in any of its responses. Claude relies heavily on structured content and clear entity markup to identify businesses. Adding FAQ schema, service-specific pages with structured data, and answer-formatted content would help Claude's retrieval system find and cite Brian's.</p>
+      </div>
+
+      <div class="rec-card high-impact">
+        <div class="rec-tag tag-high">Biggest Gap</div>
+        <h3>Google AI Overviews averages only 16% across all markets</h3>
+        <p>Google's AI-powered search results rarely mention Brian's Flooring. Since Google AI Overviews pulls from its own index, the fix is rooted in traditional SEO: stronger on-page optimization, complete Google Business Profiles for each location, consistent NAP (name, address, phone) across directories, and schema markup on service pages.</p>
+      </div>
+
+      <div class="rec-card medium-impact">
+        <div class="rec-tag tag-med">Category Gap</div>
+        <h3>Countertop Suppliers visibility ranges from 5% to 25%</h3>
+        <p>AI engines do not strongly associate Brian's Flooring with countertops. The brand offers countertop services, but the content and citation signals are not strong enough for AI to recommend it in that context. Dedicated countertop landing pages, gallery content with brand names (Cambria, Caesarstone, quartz vs granite comparisons), and citations in kitchen/countertop directories would build this association.</p>
+      </div>
+
+      <div class="rec-card medium-impact">
+        <div class="rec-tag tag-med">Category Gap</div>
+        <h3>Bathroom Remodel visibility ranges from 8% to 20%</h3>
+        <p>Similar to countertops, bathroom remodeling is a service Brian's offers but AI engines rarely mention the brand for these queries. Competitors like Express Bath and Re-Bath are being recommended instead. Content that specifically addresses bathroom renovation questions (tile showers, vanity installation, tub-to-shower conversions) would help AI connect Brian's to this category.</p>
+      </div>
+
+      <div class="rec-card medium-impact">
+        <div class="rec-tag tag-med">Location Gap</div>
+        <h3>Birmingham scores 22/100 while McCalla scores 34/100</h3>
+        <p>The broader Birmingham market is more competitive, meaning Brian's needs stronger signals to stand out. In McCalla, where competition is thinner, the brand performs better. Building location-specific content and citation profiles for each showroom area would help close this gap.</p>
+      </div>
+
+      <div class="rec-card low-impact">
+        <div class="rec-tag tag-low">Strength to Build On</div>
+        <h3>Flooring Suppliers is consistently the strongest category (50-63%)</h3>
+        <p>AI engines clearly associate Brian's Flooring with its core business. The brand frequently ranks #1 for flooring-specific queries, especially those mentioning Shaw, COREtec, luxury vinyl plank, and showroom consultations. This is the foundation. The same content and citation strategies that work for flooring can be replicated for the weaker categories.</p>
+      </div>
+
+      <div class="rec-card low-impact">
+        <div class="rec-tag tag-low">Strength to Build On</div>
+        <h3>ChatGPT and Perplexity average 45-49% visibility</h3>
+        <p>These two platforms are already recommending Brian's Flooring at a reasonable rate. The brand's own website (shopbriansflooring.com) is one of the most-cited sources, which means the site content is working. Expanding that content to cover more service categories and locations would lift the other platforms as well.</p>
+      </div>
+
+      <div class="rec-card low-impact">
+        <div class="rec-tag tag-low">Strength to Build On</div>
+        <h3>When Brian's appears, it often ranks #1</h3>
+        <p>Across McCalla, 54% of appearances are at rank #1. In Valleydale, 53% of appearances are #1. The brand is not just appearing, it is being recommended first. The opportunity is getting it to appear more often, not ranking higher when it does.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL REPORTS -->
+<section>
+  <div class="wrap">
+    <div class="section-label">Full Reports</div>
+    <h2>View the detailed data for each market</h2>
+    <p>Click through to the full RankPrompt dashboard for each location to see individual prompt responses, competitor details, and citation sources.</p>
+    <div class="link-strip">
+      <a class="link-card" href="https://app.rankprompt.com/shared/r3tBCUqC30LpMxjseB9oHp5eMtW9pe5O8yer9qE5dQ8" target="_blank">McCalla</a>
+      <a class="link-card" href="https://app.rankprompt.com/shared/C8D9Bgla6-Y3grdqd4mfPrmMlV3ebhJR94QSZqhWDmw" target="_blank">Valleydale</a>
+      <a class="link-card" href="https://app.rankprompt.com/shared/e4VtEDpCkPa6zXrrM0Ya4FVQ53AxkR0iQeigH-fFclU" target="_blank">Trussville</a>
+      <a class="link-card" href="https://app.rankprompt.com/shared/r0O2U5IHzkVq6dKhzUuBDz7_bRk26T55SGHe1MHfTyc" target="_blank">Birmingham</a>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  <p>Brian's Flooring and Design · AI Visibility Report · June 2026</p>
+  <p>Prepared by RankPrompt</p>
+</div>
+
+</body>
+</html>
